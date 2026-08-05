@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import api from "../api/axios";
 import BookItem from '../components/BookingItem'
 import './Booking.css'
+import Spinner from '../components/Spinner';
 
 
 const Bookings = () => {
@@ -14,7 +15,7 @@ const Bookings = () => {
             .catch(e => console.log(e))
             .finally(() => setLoading(false))
     }, [])
-    if (ifLoading) return <p>Loading...</p>
+    if (ifLoading) return <Spinner/>
 
     const cancelBooking = async (booking_id) => {
         try {

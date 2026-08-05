@@ -4,7 +4,7 @@ import api from '../api/axios'
 import RoomCard from '../components/RoomCard'
 import { useNavigate } from 'react-router-dom'
 import ScheduleModal from '../components/ScheduleModal';
-
+import Spinner from '../components/Spinner';
 
 const Rooms = () => {
     const [rooms, setRooms] = useState([])
@@ -108,7 +108,7 @@ const Rooms = () => {
         }
     }
 
-    if (isLoading) return <p>Loading...</p>
+    if (isLoading) return <Spinner />;
 
     return (
         <div>

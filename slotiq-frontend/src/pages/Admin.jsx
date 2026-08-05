@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import api from '../api/axios';
 import './Admin.css';
+import Spinner from '../components/Spinner';
 
 const Admin = () => {
     const [users, setUsers] = useState([]);
@@ -65,8 +66,7 @@ const Admin = () => {
         }
     };
 
-    if (isLoading) return <p>Loading...</p>;
-
+    if (isLoading) return <Spinner/>
     return (
         <div className="admin-page">
             <h1>Admin Panel</h1>
