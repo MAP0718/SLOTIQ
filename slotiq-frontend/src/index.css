@@ -34,3 +34,9 @@ h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
+.spinner-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
