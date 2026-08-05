@@ -3,7 +3,7 @@ const db = require('./db')
 const router = express.Router();
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
-const {verifyToken} = require('./middleware/auth')
+const { verifyToken } = require('./middleware/auth')
 
 const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -31,6 +31,7 @@ router.post('/register', async (req, res) => {
     });
 })
 
+
 router.post('/login', async (req, res) => {
     const { email, pwd } = req.body;
 
@@ -50,9 +51,14 @@ router.post('/login', async (req, res) => {
                     process.env.JWT_SECRET,
                     { expiresIn: '7 days' }
                 )
-                
+
                 const sevenDaysInMs = 7 * 24 * 60 * 60 * 1000;
-                res.cookie('token', token, { httpOnly: true, maxAge: sevenDaysInMs })
+                res.cookie('token', token, {
+                    httpOnly: true,
+                    maxAge: sevenDaysInMs,
+                    secure: true,
+                    sameSite: 'none'
+                })
                 return res.status(200).json({ "message": "login success" })
             }
             else return res.status(401).json({ "message": "incorrect credentials" })
@@ -62,18 +68,18 @@ router.post('/login', async (req, res) => {
 })
 
 router.post('/logout', (req, res) => {
-    res.clearCookie('token');
+    res.clearCookie('token', { httpOnly: true, secure: true, sameSite: 'none' });
     return res.status(200).json({ "message": "Logout successfull" });
 })
 
 router.get('/me', verifyToken, (req, res) => {
-    const my_query=`
+    const my_query = `
         SELECT user_id,user_name,email,role FROM users WHERE user_id=?;
     `
-    db.query(my_query,[req.userId],(err,results)=>{
-        if(err) return res.status(500).json({"message":"Internal server error"})
-        if(results.length===0) return res.status(404).json({"message":"User Not Found"})
-        return res.status(200).json({"user":results[0]})
+    db.query(my_query, [req.userId], (err, results) => {
+        if (err) return res.status(500).json({ "message": "Internal server error" })
+        if (results.length === 0) return res.status(404).json({ "message": "User Not Found" })
+        return res.status(200).json({ "user": results[0] })
     })
 })
 
