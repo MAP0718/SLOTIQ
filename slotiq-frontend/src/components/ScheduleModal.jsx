@@ -1,9 +1,11 @@
-export default function ScheduleModal({ roomName, scheduleData, onClose }) {
+export default function ScheduleModal({ roomName, scheduleData, isLoading, onClose }) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <h2>{roomName} — Upcoming Bookings</h2>
-        {scheduleData.length === 0 ? (
+        {isLoading ? (
+          <p className="muted">Loading schedule...</p>
+        ) : scheduleData.length === 0 ? (
           <p className="muted">No upcoming bookings for this room.</p>
         ) : (
           scheduleData.map((s, i) => (

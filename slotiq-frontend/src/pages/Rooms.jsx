@@ -13,19 +13,23 @@ const Rooms = () => {
     const [startSlot, setStart] = useState('')
     const [endSlot, setEnd] = useState('')
 
-
     const [showSchedule, setShowSchedule] = useState(false);
     const [scheduleData, setScheduleData] = useState([]);
     const [scheduleRoomName, setScheduleRoomName] = useState('');
+    const [scheduleLoading, setScheduleLoading] = useState(false);
 
     const viewSchedule = async (roomId, roomName) => {
         setScheduleRoomName(roomName);
+        setScheduleData([]);
+        setScheduleLoading(true);
         setShowSchedule(true);
         try {
             const res = await api.get(`/rooms/${roomId}/schedule`);
             setScheduleData(res.data.room_schedule || []);
         } catch (e) {
             setScheduleData([]);
+        } finally {
+            setScheduleLoading(false);
         }
     };
 
@@ -138,6 +142,7 @@ const Rooms = () => {
                 <ScheduleModal
                     roomName={scheduleRoomName}
                     scheduleData={scheduleData}
+                    isLoading={scheduleLoading}
                     onClose={() => setShowSchedule(false)}
                 />
             )}
