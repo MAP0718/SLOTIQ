@@ -25,6 +25,13 @@ app.use('/api/admin',adminRoute);
 
 const PORT = process.env.BACKEND_PORT;
 
+app.get('/api/health', (req, res) => {
+    db.query('SELECT 1', (err) => {
+        if (err) return res.status(500).json({ status: 'db down' });
+        res.status(200).json({ status: 'ok' });
+    });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
