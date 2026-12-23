@@ -1,5 +1,5 @@
 # SlotIQ
-
+<p>Live Demo: https://slotiq-mu.vercel.app/</p>
 **A full-stack meeting room booking system — built to solve one real problem: let people see which rooms are free and book them without ever double-booking.**
 
 SlotIQ is a complete web application where employees can browse meeting rooms, search availability for a specific date and time, book a room in real time, and manage their bookings — while admins manage the room inventory and oversee all active bookings. It was built end-to-end, from database design through backend logic to a fully responsive frontend, with a deliberate focus on getting the core booking logic genuinely correct rather than just visually working.
