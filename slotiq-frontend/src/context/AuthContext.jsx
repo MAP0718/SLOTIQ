@@ -13,7 +13,7 @@ export  function AuthProvider({children}){
         .catch(res=>setUser(null))
         .finally(()=>isloading(false))
     },[])
-    console.log(user)
+    
 
     return(
         <AuthContext.Provider value={{user,setUser,load}}>
